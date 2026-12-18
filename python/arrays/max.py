@@ -1,18 +1,13 @@
-# Вхідний список
-numbers = [8, 3, 6, 12, 7]
+numbers = list(map(float, input("Введіть числа через пробіл: ").split()))
 
-# Знаходження максимального значення
-max_number = max(numbers)
+min_val = numbers[0]
+max_val = numbers[0]
 
-print("Максимальне значення у списку:", max_number)
+for num in numbers[1:]:
+    if num < min_val:
+        min_val = num
+    if num > max_val:
+        max_val = num
 
-
-# Ініціалізація змінної для максимального значення
-max_number = numbers[0]  # Припустимо, що перший елемент - найбільший
-
-# Цикл для знаходження максимального значення
-for num in numbers:
-    if num > max_number:
-        max_number = num
-
-print("Максимальне значення у списку:", max_number)
+print("Найменше:", min_val)
+print("Найбільше:", max_val)
