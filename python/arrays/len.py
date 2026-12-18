@@ -1,17 +1,8 @@
-# Вхідний список
-numbers = [4, 2, 9, 7]
+numbers = list(map(int, input("Введіть цілі числа через пробіл: ").split()))
 
-# Підрахунок кількості елементів
-count = len(numbers)
+even_numbers = []
+for num in numbers:
+    if num % 2 == 0:
+        even_numbers.append(num)
 
-print("Кількість елементів у списку:", count)
-
-
-# Ініціалізація лічильника
-count = 0
-
-# Цикл для підрахунку елементів
-for _ in numbers:
-    count += 1
-
-print("Кількість елементів у списку:", count)
+print(even_numbers)
