@@ -1,35 +1,29 @@
-class Message:
+class TextEditor:
     def __init__(self, text):
-        self.symbols = list(text)
+        self.chars = list(text)
 
-    def show(self):
-        print("".join(self.symbols))
+    def show_text(self):
+        return "".join(self.chars)
 
-    def count_spaces(self):
-        count = 0
+    def count_letters(self):
+        return sum(1 for ch in self.chars if ch.isalpha())
 
-        for symbol in self.symbols:
-            if symbol == " ":
-                count += 1
+    def replace_symbol(self, old, new):
+        for i in range(len(self.chars)):
+            if self.chars[i] == old:
+                self.chars[i] = new
 
-        return count
-
-    def remove_spaces(self):
-        new_symbols = []
-
-        for symbol in self.symbols:
-            if symbol != " ":
-                new_symbols.append(symbol)
-
-        self.symbols = new_symbols
+    def reverse_text(self):
+        self.chars.reverse()
 
 
-message = Message("Hello Python World")
+editor = TextEditor("Hello Python!")
 
-message.show()
+print(editor.show_text())
+print(editor.count_letters())
 
-print("Кількість пробілів:", message.count_spaces())
+editor.replace_symbol("o", "0")
+print(editor.show_text())
 
-message.remove_spaces()
-
-message.show()
+editor.reverse_text()
+print(editor.show_text())
